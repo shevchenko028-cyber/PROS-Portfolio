@@ -35,7 +35,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for component boundaries, architectural i
 
 ## Validation
 
-- 110 automated Rust tests passed.
+- 110 automated Rust tests passed in the local Windows validation run.
 - Zero failed tests; one live SSH test skipped.
 - Rust formatting and strict Clippy checks passed.
 - TypeScript type checking and production frontend build passed.
@@ -79,13 +79,31 @@ From apps/pros-desktop:
 
 On Windows PowerShell, pnpm.cmd may be used instead of pnpm.
 
-Remote SSH resources require separate configuration.
+## Optional SSH Resource
+
+The desktop can discover and operate a Linux host you own or are authorized to administer through the local OpenSSH client. Without SSH configuration, only the local resource is discovered.
+
+Set the following environment variables in the same PowerShell session before starting the desktop. These are illustrative values; substitute your own authorized host and local file paths. The example address is reserved for documentation.
+
+```powershell
+$env:PROS_SSH_HOST = "192.0.2.10"
+$env:PROS_SSH_USERNAME = "demo"
+$env:PROS_SSH_PORT = "22"
+$env:PROS_SSH_IDENTITY_FILE = "C:\path\to\your\private-key"
+$env:PROS_SSH_KNOWN_HOSTS_FILE = "C:\path\to\your\known_hosts"
+$env:PROS_SSH_CONNECT_TIMEOUT_SECONDS = "10"
+pnpm.cmd tauri dev
+```
+
+Run the final command from `apps/pros-desktop`. Host and username are required for SSH discovery; port and connection timeout default to 22 and 10 seconds. Identity and known-hosts file overrides are optional. OpenSSH uses non-interactive authentication and strict host-key verification. Establish host trust separately using a verified fingerprint. Never commit private keys, real host configuration, or credentials.
+
+The browser preview uses sample data and cannot execute commands. The live SSH integration test was not run during portfolio validation.
 
 ## Current Limitations
 
 PROS is an experimental engineering prototype, not a production-ready distributed operating system.
 
-Remote agent networking, distributed scheduling, compute sharing, mesh networking, and marketplace functionality are not implemented. The project has not undergone an independent security audit.
+Remote agent networking, distributed scheduling, compute sharing, mesh networking, and marketplace functionality are not implemented. The project has not undergone an independent security audit. The current owner-based authorization assumes a trusted local desktop user; it is not a multi-user security boundary. Command execution is not sandboxed. Connector-level execution deadlines, output size limits, and explicit Windows key-file ACL hardening remain future work. Pairing is implemented as a transport-independent library, not a deployed remote pairing service.
 
 ## Development Approach
 
