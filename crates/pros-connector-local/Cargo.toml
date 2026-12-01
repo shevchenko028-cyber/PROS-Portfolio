@@ -1,0 +1,11 @@
+[package]
+name = "pros-connector-local"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[dependencies]
+pros-core = { path = "../pros-core" }
+
+[lints]
+workspace = true

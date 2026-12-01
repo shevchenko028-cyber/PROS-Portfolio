@@ -1,0 +1,66 @@
+import type { Resource } from "./types";
+
+export const previewResources: Resource[] = [
+  {
+    id: "local:machine",
+    connector_id: "local",
+    kind: "compute-node",
+    display_name: "CEREBRO",
+    owner_id: "local-user",
+    access: "Mine",
+    available: true,
+    attributes: {
+      "machine.hostname": "CEREBRO",
+      "os.name": "Windows 11 Pro 25H2 (build 26200.9168)",
+      "os.family": "Windows",
+      "os.caption": "Microsoft Windows 11 Pro",
+      "os.version": "10.0.26200",
+      "os.display_version": "25H2",
+      "os.build": "26200.9168",
+      architecture: "x86_64",
+      "cpu.model": "AMD Ryzen 7 9800X3D 8-Core Processor",
+      "cpu.logical_count": 16,
+      "memory.total_bytes": 33453920256,
+      "storage.device_count": 1,
+      "storage.0.name": "C:\\",
+      "storage.0.capacity_bytes": 1999284203520,
+      "gpu.model": "NVIDIA GeForce RTX 5080; AMD Radeon(TM) Graphics",
+    },
+    capabilities: [
+      {
+        id: "command.execute",
+        supported_operations: ["run"],
+        attributes: {},
+      },
+    ],
+  },
+  {
+    id: "ssh:demo@192.0.2.10:22:machine",
+    connector_id: "ssh:demo@192.0.2.10:22",
+    kind: "compute-node",
+    display_name: "arm-free-tier",
+    owner_id: "local-user",
+    access: "Mine",
+    available: true,
+    attributes: {
+      "machine.hostname": "arm-free-tier",
+      "os.name": "Ubuntu 22.04.5 LTS",
+      "os.family": "linux",
+      architecture: "aarch64",
+      "cpu.model": "aarch64",
+      "cpu.logical_count": 2,
+      "memory.total_bytes": 12512555008,
+      "storage.device_count": 1,
+      "storage.0.name": "/dev/sda",
+      "storage.0.capacity_bytes": 50010783744,
+      "gpu.model": "Red Hat, Inc. Virtio GPU (rev 01)",
+    },
+    capabilities: [
+      {
+        id: "command.execute",
+        supported_operations: ["run"],
+        attributes: {},
+      },
+    ],
+  },
+];

@@ -1,0 +1,32 @@
+[package]
+name = "pros-desktop"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[lib]
+name = "pros_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "pros-desktop"
+path = "src/main.rs"
+test = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+pros-core = { path = "../../../crates/pros-core" }
+pros-connector-ssh = { path = "../../../crates/pros-connector-ssh" }
+pros-enrollment = { path = "../../../crates/pros-enrollment" }
+pros-identity = { path = "../../../crates/pros-identity" }
+pros-protocol = { path = "../../../crates/pros-protocol" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+tokio = { version = "1", features = ["macros", "sync", "time"] }
+
+[lints]
+workspace = true
